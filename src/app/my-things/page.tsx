@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 async function getData() {
-  const authClient = createSupabaseServerClient();
+  const authClient = await createSupabaseServerClient();
   const {
     data: { user },
   } = await authClient.auth.getUser();
