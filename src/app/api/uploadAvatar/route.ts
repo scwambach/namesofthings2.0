@@ -3,7 +3,7 @@ import { createClient as createSupabaseServerClient } from "@utils/supabase/serv
 import { supabase } from "@utils/supabaseClient";
 
 export async function POST(request: NextRequest) {
-  const authClient = createSupabaseServerClient();
+  const authClient = await createSupabaseServerClient();
   const {
     data: { user },
   } = await authClient.auth.getUser();

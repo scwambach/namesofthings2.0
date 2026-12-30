@@ -8,12 +8,13 @@ export const revalidate = 0;
 export async function generateMetadata({
   searchParams,
 }: {
-  searchParams: { typeOfName: string };
+  searchParams: Promise<{ typeOfName: string }>;
 }): Promise<Metadata> {
-  const title = `${searchParams.typeOfName} Names`;
+  const { typeOfName } = await searchParams;
+  const title = `${typeOfName} Names`;
   return {
     title,
-    description: `Browse invented ${searchParams.typeOfName?.toLowerCase()} names submitted to Names of Things.`,
+    description: `Browse invented ${typeOfName?.toLowerCase()} names submitted to Names of Things.`,
   };
 }
 
@@ -55,17 +56,18 @@ async function getData(typeOfName: string) {
 export default async function Home({
   searchParams,
 }: {
-  searchParams: {
+  searchParams: Promise<{
     typeOfName: string;
-  };
+  }>;
 }) {
-  const props = await getData(searchParams.typeOfName);
+  const { typeOfName } = await searchParams;
+  const props = await getData(typeOfName);
 
   return (
     <PageLayout allThings={props.allThings}>
       <div className="w-full max-w-[800px] mx-auto px-5 sm:px-10">
         <h1 className="text-lg leading-relaxed mt-16 mb-8">
-          {searchParams.typeOfName} Names
+          {typeOfName} Names
         </h1>
         <List items={props.specificThings} withUser />
       </div>

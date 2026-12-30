@@ -1,8 +1,9 @@
 "use client";
-import { NextStudio } from "next-sanity/studio";
-import config from "../../../../sanity.config";
+import dynamic from "next/dynamic";
+
+// Browser only. On the server, Sanity loads jsdom, which can't require the ES-module-only parse5 on Netlify.
+const Studio = dynamic(() => import("./Studio"), { ssr: false });
 
 export default function StudioPage() {
-  console.log({ config });
-  return <NextStudio config={config as any} />;
+  return <Studio />;
 }
