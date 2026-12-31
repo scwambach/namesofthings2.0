@@ -1,4 +1,5 @@
 import { supabase } from "@utils/supabaseClient";
+import { toPublicThing } from "@utils/publicThing";
 import { PageLayout } from "@components/PageLayout";
 import { List } from "@components/List";
 import { Metadata } from "next";
@@ -49,7 +50,7 @@ async function getData(typeOfName: string) {
   return {
     genres: genres ?? [],
     allThings: (things ?? []).map((thing) => thing.title),
-    specificThings: specificThings ?? [],
+    specificThings: (specificThings ?? []).map(toPublicThing),
   };
 }
 

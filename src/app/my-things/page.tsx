@@ -1,5 +1,6 @@
 import { createClient as createSupabaseServerClient } from "@utils/supabase/server";
 import { supabase } from "@utils/supabaseClient";
+import { toPublicThing } from "@utils/publicThing";
 import { PageLayout } from "@components/PageLayout";
 import { List } from "@components/List";
 import { ThingProps } from "@utils/types";
@@ -43,7 +44,7 @@ async function getData() {
 
   return {
     allThings: (things ?? []).map((thing) => thing.title),
-    myThings,
+    myThings: myThings.map(toPublicThing),
   };
 }
 

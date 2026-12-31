@@ -1,4 +1,5 @@
 import { supabase } from "@utils/supabaseClient";
+import { toPublicThing } from "@utils/publicThing";
 import { PageLayout } from "@components/PageLayout";
 import { Form } from "./Form";
 import { Metadata } from "next";
@@ -21,7 +22,7 @@ async function getData() {
 
   return {
     allThings: (things ?? []).map((thing) => thing.title),
-    items: items ?? [],
+    items: (items ?? []).map(toPublicThing),
   };
 }
 
